@@ -1,0 +1,62 @@
+openapi: 3.0.0
+info:
+  title: Coneccta API
+  description: API RESTful para a plataforma Coneccta de gestão de projetos.
+  version: 1.0.0
+servers:
+  - url: http://localhost:3333/api/v1
+    description: Servidor Local
+paths:
+  /users:
+    get:
+      summary: Retorna todos os usuários
+      responses:
+        '200':
+          description: Lista de usuários retornada com sucesso
+    post:
+      summary: Cria um novo usuário
+      responses:
+        '201':
+          description: Usuário criado com sucesso
+  /projects:
+    get:
+      summary: Retorna todos os projetos
+      responses:
+        '200':
+          description: Lista de projetos retornada com sucesso
+    post:
+      summary: Cria um novo projeto
+      responses:
+        '201':
+          description: Projeto criado com sucesso
+  /projects/{id}/stages:
+    get:
+      summary: Retorna todas as etapas de um projeto específico
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Sucesso
+  /stages:
+    get:
+      summary: Retorna todas as etapas
+      responses:
+        '200':
+          description: Lista de etapas retornada com sucesso
+  /tasks:
+    get:
+      summary: Retorna todas as tarefas
+      responses:
+        '200':
+          description: Lista de tarefas retornada com sucesso
+  /deliverables:
+    get:
+      summary: Retorna todas as entregas
+      responses:
+        '200':
+          description: Lista de entregas retornada com sucesso
